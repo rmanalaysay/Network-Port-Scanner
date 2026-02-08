@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Port Scanner - MO-IT142</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🔍 Network Port Scanner</h1>
+            <p class="subtitle">MO-IT142 Security Script Programming</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Input Section -->
+            <div class="card">
+                <h2>Scan Configuration</h2>
+                
+                <!-- Host Input -->
+                <div class="form-group">
+                    <label for="host">IP Address or Hostname:</label>
+                    <input 
+                        type="text" 
+                        id="host" 
+                        placeholder="e.g., 127.0.0.1 or google.com"
+                        value="127.0.0.1"
+                    >
+                    <small>Enter an IP address or domain name to scan</small>
+                </div>
+
+                <!-- Port Range -->
+                <div class="port-range">
+                    <div class="form-group">
+                        <label for="startPort">Starting Port:</label>
+                        <input 
+                            type="number" 
+                            id="startPort" 
+                            min="1" 
+                            max="65535" 
+                            value="20"
+                        >
+                    </div>
+                    <div class="range-separator">to</div>
+                    <div class="form-group">
+                        <label for="endPort">Ending Port:</label>
+                        <input 
+                            type="number" 
+                            id="endPort" 
+                            min="1" 
+                            max="65535" 
+                            value="100"
+                        >
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button id="scanBtn" class="btn btn-primary" onclick="startScan()">
+                        <span class="btn-icon">▶</span> Start Scan
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" onclick="stopScan()" disabled>
+                        <span class="btn-icon">⏹</span> Stop Scan
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary" onclick="clearResults()">
+                        <span class="btn-icon">🗑</span> Clear Results
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="card progress-card" id="progressCard" style="display: none;">
+                <h3>Scan Progress</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar">
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                </div>
+                <p class="progress-info" id="progressInfo">Ready to scan...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card results-card">
+                <h2>Scan Results</h2>
+                <div id="results" class="results-container">
+                    <p class="placeholder">No scan results yet. Configure your scan and click "Start Scan".</p>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="card stats-card" id="statsCard" style="display: none;">
+                <h3>Scan Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Ports</div>
+                        <div class="stat-value" id="statTotal">0</div>
+                    </div>
+                    <div class="stat-item stat-open">
+                        <div class="stat-label">Open Ports</div>
+                        <div class="stat-value" id="statOpen">0</div>
+                    </div>
+                    <div class="stat-item stat-closed">
+                        <div class="stat-label">Closed Ports</div>
+                        <div class="stat-value" id="statClosed">0</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Created for MO-IT142 Security Script Programming | 
+               <a href="https://github.com" target="_blank">View Documentation</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Include JavaScript -->
+    <script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+</body>
+</html>
